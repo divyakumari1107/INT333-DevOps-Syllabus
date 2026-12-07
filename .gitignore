@@ -1,0 +1,56 @@
+# OS & Editor Files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+
+# Environment & Secrets
+.env
+.env.*
+*.pem
+*.key
+*.ppk
+id_rsa*
+id_ed25519*
+*secret*
+*credentials*
+
+# Terraform
+.terraform/
+.terraform.lock.hcl
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfvars.json
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Ansible
+*.retry
+.vault_pass
+vault_pass.txt
+
+# Vagrant & VirtualBox
+.vagrant/
+*.ova
+*.vmdk
+*.vdi
+
+# Puppet
+.pdk/
+pkg/
+*.log
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
