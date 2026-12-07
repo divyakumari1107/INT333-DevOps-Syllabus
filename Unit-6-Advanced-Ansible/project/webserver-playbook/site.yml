@@ -1,0 +1,34 @@
+---
+- name: Practical 12 — Configure Web Server Using Ansible Role, Handlers, Tags, and Blocks
+  hosts: webservers
+  become: true
+  gather_facts: true
+
+  vars:
+    app_environment: lab
+
+  roles:
+    - role: webserver
+      tags: [webserver, deploy]
+
+  post_tasks:
+    - name: Verify web endpoint health
+      tags: [verify]
+      block:
+        - name: Check HTTP 200 on localhost
+          ansible.builtin.uri:
+            url: "http://127.0.0.1:{{ nginx_port | default(80) }}/"
+            status_code: 200
+            return_content: true
+          register: http_check
+
+        - name: Print HTTP verification summary
+          ansible.builtin.debug:
+            msg: "Web server responded with HTTP {{ http_check.status }}"
+      rescue:
+        - name: Report health check failure
+          ansible.builtin.debug:
+            msg: "Health check failed on {{ inventory_hostname }} — inspect /var/log/nginx/error.log"
+      always:
+        - name: Ensure Nginx service state is recorded
+          ansible.builtin.service_facts:

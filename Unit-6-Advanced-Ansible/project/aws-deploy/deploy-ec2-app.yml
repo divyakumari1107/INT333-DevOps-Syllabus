@@ -1,0 +1,50 @@
+---
+- name: Practical 13 — Deploy Sample Web Application on AWS EC2
+  hosts: aws_web
+  become: true
+  gather_facts: true
+
+  vars:
+    app_name: "INT-333 AWS EC2 Demo App"
+    deploy_env: "cloud-lab"
+
+  tasks:
+    - name: Update APT cache and install Nginx
+      ansible.builtin.apt:
+        name: nginx
+        state: present
+        update_cache: true
+
+    - name: Deploy sample HTML application to EC2
+      ansible.builtin.copy:
+        dest: /var/www/html/index.html
+        mode: "0644"
+        content: |
+          <!DOCTYPE html>
+          <html lang="en">
+          <head><meta charset="UTF-8"><title>{{ app_name }}</title></head>
+          <body style="font-family: sans-serif; margin: 2rem;">
+            <h1>{{ app_name }}</h1>
+            <p>Environment: <strong>{{ deploy_env }}</strong></p>
+            <p>EC2 Hostname: <strong>{{ ansible_facts['hostname'] }}</strong></p>
+            <p>Private IP: <strong>{{ ansible_facts['default_ipv4']['address'] | default('N/A') }}</strong></p>
+          </body>
+          </html>
+      notify: Reload Nginx
+
+    - name: Ensure Nginx is running and enabled at boot
+      ansible.builtin.service:
+        name: nginx
+        state: started
+        enabled: true
+
+    - name: Verify local HTTP endpoint on EC2
+      ansible.builtin.uri:
+        url: http://127.0.0.1/
+        status_code: 200
+
+  handlers:
+    - name: Reload Nginx
+      ansible.builtin.service:
+        name: nginx
+        state: reloaded

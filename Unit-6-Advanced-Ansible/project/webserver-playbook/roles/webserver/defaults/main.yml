@@ -1,0 +1,4 @@
+---
+nginx_port: 80
+site_title: "INT-333 Ansible Managed Web Portal"
+docroot: /var/www/html
