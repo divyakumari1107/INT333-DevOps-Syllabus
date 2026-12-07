@@ -1,0 +1,27 @@
+<%- | String $site_title, String $fqdn, String $os_name, String $ip, Integer $cpus, String $banner_msg | -%>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title><%= $site_title %></title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 2rem auto; max-width: 680px; line-height: 1.6; color: #1f2937; }
+    .card { border: 1px solid #d1d5db; border-radius: 8px; padding: 1.5rem; background: #f9fafb; }
+    h1 { color: #0f766e; margin-top: 0; }
+    code { background: #e5e7eb; padding: 0.15rem 0.35rem; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1><%= $site_title %></h1>
+    <p><%= $banner_msg %></p>
+    <ul>
+      <li><strong>Hostname (FQDN):</strong> <code><%= $fqdn %></code></li>
+      <li><strong>Operating System:</strong> <code><%= $os_name %></code></li>
+      <li><strong>IP Address:</strong> <code><%= $ip %></code></li>
+      <li><strong>CPU Cores:</strong> <code><%= $cpus %></code></li>
+    </ul>
+    <p><em>Dynamically rendered using Puppet EPP + Facter.</em></p>
+  </div>
+</body>
+</html>
