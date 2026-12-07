@@ -1,0 +1,24 @@
+# -*- mode: ruby -*-
+# vi: set ft=ruby :
+# Multi-VM Vagrant lab matching Unit-5/examples/inventory.ini
+
+Vagrant.configure("2") do |config|
+  config.vm.box = "ubuntu/jammy64"
+
+  nodes = {
+    "web01" => "192.168.56.21",
+    "web02" => "192.168.56.22",
+    "db01"  => "192.168.56.31"
+  }
+
+  nodes.each do |name, ip|
+    config.vm.define name do |node|
+      node.vm.hostname = "#{name}.lab.local"
+      node.vm.network "private_network", ip: ip
+      node.vm.provider "virtualbox" do |vb|
+        vb.memory = "1024"
+        vb.cpus = 1
+      end
+    end
+  end
+end
